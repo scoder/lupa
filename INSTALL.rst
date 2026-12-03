@@ -138,6 +138,28 @@ Debian/Ubuntu + LuaJIT2
 
 Depending on OS version, you might get an older LuaJIT2 version.
 
+openSUSE + Lua 5.4
+------------------
+
+#) Install Lua 5.4 development package::
+
+     $ zypper install lua54-devel
+
+#) Install lupa::
+
+     $ pip install lupa
+
+openSUSE + LuaJIT2
+------------------
+
+#) Install LuaJIT2 development package::
+
+     $ zypper install luajit-devel
+
+#) Install lupa::
+
+     $ pip install lupa
+
 OS X + Lua 5.2 + Homebrew
 -------------------------
 
