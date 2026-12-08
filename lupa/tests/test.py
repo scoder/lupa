@@ -3204,6 +3204,7 @@ class TestPushWhileFinalizing(SetupLuaRuntimeMixin, LupaTestCase):
             end
         ''')
 
+    @not_in_pypy
     def test_same_object(self):
         owner = [self.Owned()]
         owned = weakref.ref(owner[0])
@@ -3220,6 +3221,7 @@ class TestPushWhileFinalizing(SetupLuaRuntimeMixin, LupaTestCase):
         self.lua.execute('NEW_WRAPPER = nil; collectgarbage()')
         self.assertIsNone(owned())
 
+    @not_in_pypy
     def test_other_object(self):
         owner = [self.Owned()]
         owned = weakref.ref(owner[0])
