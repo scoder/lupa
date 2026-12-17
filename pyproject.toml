@@ -21,7 +21,7 @@ Changelog = "https://github.com/scoder/lupa/blob/master/CHANGES.rst"
 
 [build-system]
 requires = [
-    "Cython>=3.3.1 ; python_version >= '3.9'",
+    "Cython>=3.3.2 ; python_version >= '3.9'",
     "Cython~=3.2.9 ; python_version < '3.9'",
     "setuptools",
 ]
