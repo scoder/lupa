@@ -78,3 +78,6 @@ environment.CFLAGS = "-O3 -g1 -pipe -fPIC -flto -march=armv8-a -mtune=cortex-a72
 select = "*armv7l"
 inherit.environment = "append"
 environment.CFLAGS = "-O3 -g1 -pipe -fPIC -flto"
+
+[tool.setuptools]
+include-package-data = false
