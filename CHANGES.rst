@@ -15,6 +15,10 @@ Lupa change log
 
 * The Lua garbage collection callback was not cleaning up the Lua stack explicitly.
 
+* The bundled Lua versions now use Lua 5.4.9 and Lua 5.5.1.
+
+* The bundled LuaJIT versions were updated to the latest git branches.
+
 
 2.8 (2026-04-15)
 ----------------
