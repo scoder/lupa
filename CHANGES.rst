@@ -1,7 +1,7 @@
 Lupa change log
 ===============
 
-2.9 (2026-??-??)
+2.9 (2026-12-17)
 ----------------
 
 * GH#294: In Lua 5.5, passing Python objects temporarily into Lua could make the wrong
