@@ -46,14 +46,14 @@ def _import_newest_lib():
     if _newest_lib is not None:
         return _newest_lib
 
-    import os.path
+    import pkgutil
     import re
 
-    package_dir = os.path.dirname(__file__)
+    pattern = re.compile(r"((lua[a-z]*)([0-9]*))$")
     modules = [
         match.groups() for match in (
-            re.match(r"((lua[a-z]*)([0-9]*))\..*", filename)
-            for filename in os.listdir(package_dir)
+            pattern.match(info.name)
+            for info in pkgutil.iter_modules(__path__)
         )
         if match
     ]
