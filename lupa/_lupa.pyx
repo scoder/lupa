@@ -1771,12 +1771,11 @@ cdef _LuaTable py_to_lua_table(LuaRuntime runtime, lua_State* L, tuple items, bi
         for obj in items:
             if recursive:
                 if id(obj) not in mapped_tables:
-                    # this object is never seen before, we should cache it
-                    mapped_tables[id(obj)] = lua_table_ref
+                    # Keep a registry reference because this table may leave the stack
+                    # before another reference to the same Python object is converted.
+                    mapped_tables[id(obj)] = new_lua_table(runtime, L, lua_table_ref)
                 else:
-                    # this object has been cached, just get the corresponding lua table's index
-                    idx = mapped_tables[id(obj)]
-                    return new_lua_table(runtime, L, <int>idx)
+                    return mapped_tables[id(obj)]
             if isinstance(obj, dict):
                 for key, value in (<dict>obj).items():
                     py_to_lua(runtime, L, key, wrap_none=True, recursive=recursive, mapped_tables=mapped_tables)
