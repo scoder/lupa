@@ -715,6 +715,13 @@ class TestLuaRuntime(SetupLuaRuntimeMixin, LupaTestCase):
         self.assertLuaResult("type(data['key']['key']['key']['key'])", 'table')
         self.assertLuaResult("type(data['key']['key']['key']['key']['list'])", 'table')
 
+    def test_table_from_duplicate_obj(self):
+        shared = {"x": 1}
+        table = self.lua.table_from({"a": shared, "b": shared}, recursive=True)
+        self.assertEqual(table["a"]["x"], 1)
+        self.assertEqual(table["b"]["x"], 1)
+        self.assertTrue(self.lua.eval("rawequal")(table["a"], table["b"]))
+
     def test_table_from_nested_datastructures(self):
         from itertools import count
         def make_ds(*children):
