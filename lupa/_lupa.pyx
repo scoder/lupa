@@ -1768,14 +1768,12 @@ cdef _LuaTable py_to_lua_table(LuaRuntime runtime, lua_State* L, tuple items, bi
     if recursive and mapped_tables is None:
         mapped_tables = {}
     try:
+        table = new_lua_table(runtime, L, lua_table_ref)
         for obj in items:
             if recursive:
-                if id(obj) not in mapped_tables:
-                    # Keep a registry reference because this table may leave the stack
-                    # before another reference to the same Python object is converted.
-                    mapped_tables[id(obj)] = new_lua_table(runtime, L, lua_table_ref)
-                else:
+                if id(obj) in mapped_tables:
                     return mapped_tables[id(obj)]
+                mapped_tables[id(obj)] = table
             if isinstance(obj, dict):
                 for key, value in (<dict>obj).items():
                     py_to_lua(runtime, L, key, wrap_none=True, recursive=recursive, mapped_tables=mapped_tables)
@@ -1805,7 +1803,7 @@ cdef _LuaTable py_to_lua_table(LuaRuntime runtime, lua_State* L, tuple items, bi
                     lua.lua_rawseti(L, -2, i)
                     i += 1
 
-        return new_lua_table(runtime, L, -1)
+        return table
     finally:
         lua.lua_settop(L, old_top)
 
